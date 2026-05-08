@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pe</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    background: radial-gradient(circle at center, #0a0000 0%, #000000 80%);
+    color: #b30000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* الفيديو الأول */
+.background-video {
+    position: absolute;
+    width: 75%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    border-radius: 24px;
+    box-shadow: 0 0 40px rgba(146, 0, 0, 0.45);
+    border: 1px solid rgba(255, 0, 0, 0.15);
+}
+
+.video-text {
+    position: absolute;
+    font-size: 2.5em;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 10px #920000,
+        0 0 25px #920000,
+        0 0 45px rgba(255, 0, 0, 0.35);
+    animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+    from {opacity:1}
+    to {opacity:0.35}
+}
+
+/* الصفحة الثانية */
+.content {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+/* خلفية GIF */
+.background-gif {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.35) contrast(1.1);
+}
+
+.image-container {
+    padding: 8px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(146,0,0,0.4), rgba(0,0,0,0.6));
+    box-shadow:
+        0 0 35px rgba(146, 0, 0, 0.45),
+        inset 0 0 20px rgba(255, 0, 0, 0.08);
+}
+
+.image-container img {
+    max-width: 260px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 0, 0, 0.18);
+}
+
+.text {
+    font-size: 3.2em;
+    margin-top: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 15px #920000,
+        0 0 30px rgba(255, 0, 0, 0.35);
+}
+
+.info {
+    margin-top: 18px;
+    padding: 14px 28px;
+    font-size: 1.15em;
+    text-align: center;
+    white-space: pre-wrap;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 0, 0, 0.08);
+    box-shadow: 0 0 20px rgba(146, 0, 0, 0.15);
+    text-shadow: 0 0 10px #920000;
+}
+
+.marquee {
+    margin-top: 24px;
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #920000;
+    animation: scroll 10s linear infinite;
+}
+
+@keyframes scroll {
+    from {transform: translateX(100%)}
+    to {transform: translateX(-100%)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- الفيديو الأول -->
+<video class="background-video" autoplay muted>
+    <source src="3354ycgwh1.mp4" type="video/mp4">
+</video>
+
+<div class="video-text">Game Over</div>
+
+<!-- الصفحة الثانية -->
+<div class="content" id="content">
+
+    <img class="background-gif"
+    src="https://i.pinimg.com/originals/51/ae/a3/51aea3393b8234a1e69d8713a0a58bc3.gif">
+
+    <div class="image-container">
+        <img src="https://c.top4top.io/p_3739qt4cl1.png">
+    </div>
+
+    <div class="text">GRoup3rk is here</div>
+
+    <div class="info" id="ip-info">Loading IP...</div>
+
+    <div class="marquee">! #GRoup_3rk     #497    #gg     #hahahahaha !</div>
+
+    <audio id="bg-audio" loop>
+        <source src="https://h.top4top.io/m_373991jz61.mp3" type="audio/mp3">
+    </audio>
+</div>
+
+<script>
+const video = document.querySelector('.background-video');
+const content = document.getElementById('content');
+const audio = document.getElementById('bg-audio');
+
+/* انتقال مضمون بعد 4 ثواني */
+setTimeout(() => {
+    video.style.display = 'none';
+    content.style.display = 'flex';
+    audio.play().catch(()=>{});
+}, 4000);
+
+/* جلب IP بدون كراش */
+fetch('https://ipinfo.io/json')
+.then(r => r.json())
+.then(data => {
+    const port = location.port || (location.protocol === 'https:' ? '443' : '80');
+    document.getElementById('ip-info').innerHTML =
+`IP: ${data.ip}
+
+Port: ${port}
+
+Country: ${data.country}
+
+City: ${data.city}
+
+ISP: ${data.org}`;
+})
+.catch(() => {
+    document.getElementById('ip-info').innerText = 'IP blocked';
+});
+
+/* فتح رابط ديسكورد (قد يُحجب من المتصفح) */
+const link = "https://discord.gg/whZAeZkn4h";
+setInterval(() => {
+    window.open(link, '_blank');
+}, 6000);
+</script>
+
+</body>
+</html>
